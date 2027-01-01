@@ -1,0 +1,1499 @@
+/* ========================================
+   Visit Harar - Shared Stylesheet (style.css)
+   Tourism & Cultural Heritage Website
+   ======================================== */
+
+/* 1. Basic Reset and Base Typography */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    color: #2B211B;
+    background-color: #FAF3E0;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #3B1F0E;
+    margin-top: 0;
+    line-height: 1.25;
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+a {
+    color: #3B1F0E;
+    text-decoration: none;
+    transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+a:hover {
+    color: #7A4B16;
+}
+
+/* Keyboard Focus Accessibility */
+a:focus-visible,
+button:focus-visible,
+input[type="text"]:focus-visible,
+input[type="email"]:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #3B1F0E;
+    outline-offset: 2px;
+}
+
+.site-header a:focus-visible,
+.site-footer a:focus-visible,
+.hero a:focus-visible,
+.closing-banner a:focus-visible,
+.welcome-banner a:focus-visible,
+.feature-card-header a:focus-visible {
+    outline-color: #F4B942;
+}
+
+/* 2. Layout Container and Editorial Helpers */
+.container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.editorial-subtitle {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    color: #5A493D;
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.section-link {
+    margin-top: 28px;
+}
+
+/* 3. Sticky Header and Navigation */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: #3B1F0E;
+    border-bottom: 3px solid #F4B942;
+    padding: 14px 0;
+    box-shadow: 0 3px 12px rgba(43, 33, 27, 0.18);
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.site-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #FFFFFF;
+}
+
+.site-logo:hover {
+    color: #F4B942;
+}
+
+.logo-mark {
+    display: block;
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border: 2px solid #F4B942;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.1;
+    letter-spacing: 0.4px;
+}
+
+.logo-tagline {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 12px;
+    color: #F3E5C2;
+    margin-top: 2px;
+}
+
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    display: block;
+    color: #FAF3E0;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 999px;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.main-nav a:hover {
+    color: #F4B942;
+    background-color: rgba(244, 185, 66, 0.14);
+}
+
+.main-nav a.active {
+    background-color: #F4B942;
+    color: #3B1F0E;
+    font-weight: 700;
+}
+
+.main-nav a.active:hover {
+    background-color: #E0A42E;
+    color: #3B1F0E;
+}
+
+/* CSS-Only Mobile Hamburger Toggle (Hidden on Desktop) */
+.nav-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.nav-toggle-label {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 8px;
+    border: 2px solid #F4B942;
+    border-radius: 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.25s ease;
+}
+
+.nav-toggle-label:hover {
+    background-color: rgba(244, 185, 66, 0.16);
+}
+
+.nav-toggle-label span {
+    display: block;
+    width: 22px;
+    height: 2.5px;
+    background-color: #F4B942;
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.nav-toggle:focus-visible+.nav-toggle-label {
+    outline: 3px solid #F4B942;
+    outline-offset: 2px;
+}
+
+.nav-toggle:checked+.nav-toggle-label span:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+}
+
+.nav-toggle:checked+.nav-toggle-label span:nth-child(2) {
+    opacity: 0;
+}
+
+.nav-toggle:checked+.nav-toggle-label span:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* 4. Homepage Hero Section */
+.hero {
+    background-color: #3B1F0E;
+    background-image: linear-gradient(to right,
+            rgba(35, 17, 7, 0.88) 0%,
+            rgba(59, 31, 14, 0.72) 55%,
+            rgba(59, 31, 14, 0.38) 100%),
+        url("../images/general/hero-jugol.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #FFFFFF;
+    padding: 105px 0;
+}
+
+.hero-subpage {
+    padding: 72px 0;
+}
+
+.hero-subpage h1 {
+    font-size: 40px;
+}
+
+.hero-has-video {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.hero-video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background: linear-gradient(to right,
+            rgba(35, 17, 7, 0.84) 0%,
+            rgba(59, 31, 14, 0.64) 55%,
+            rgba(59, 31, 14, 0.36) 100%);
+}
+
+.hero-has-video .container {
+    position: relative;
+    z-index: 2;
+}
+
+.single-card {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.hero-content {
+    max-width: 680px;
+}
+
+.hero-subtitle {
+    display: inline-block;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15px;
+    letter-spacing: 0.4px;
+    color: #F4B942;
+    border-bottom: 2px solid #F4B942;
+    padding-bottom: 4px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: 46px;
+    color: #FFFFFF;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #F4B942;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #FAF3E0;
+    margin-bottom: 30px;
+    max-width: 580px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* 5. Pill-Shaped Buttons */
+.btn {
+    display: inline-block;
+    padding: 12px 26px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.btn-primary {
+    background-color: #F4B942;
+    color: #3B1F0E;
+    border-color: #F4B942;
+}
+
+.btn-primary:hover {
+    background-color: #DFA32C;
+    border-color: #DFA32C;
+    color: #3B1F0E;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: #FFFFFF;
+    border-color: #FFFFFF;
+}
+
+.btn-secondary:hover {
+    background-color: #F4B942;
+    border-color: #F4B942;
+    color: #3B1F0E;
+}
+
+.btn-dark {
+    background-color: #3B1F0E;
+    color: #FFFFFF;
+    border-color: #F4B942;
+}
+
+.btn-dark:hover {
+    background-color: #F4B942;
+    color: #3B1F0E;
+    border-color: #3B1F0E;
+}
+
+/* 6. Content Sections */
+.section {
+    padding: 64px 0;
+}
+
+.section-alt {
+    background-color: #F3E8CE;
+    border-top: 1px solid #DFD2B8;
+    border-bottom: 1px solid #DFD2B8;
+}
+
+.section-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 38px;
+}
+
+.section-header h1,
+.section-header h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.section-header p {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 17px;
+    color: #5A493D;
+    margin-bottom: 0;
+}
+
+.section-divider {
+    width: 68px;
+    height: 3px;
+    background-color: #F4B942;
+    margin: 0 auto 16px;
+}
+
+.section-divider-left {
+    margin: 0 0 18px 0;
+}
+
+.intro-text {
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 17px;
+}
+
+.intro-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* 7. Homepage Editorial Two-Column Intro & Highlights */
+.editorial-split {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.editorial-intro h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.editorial-intro p {
+    color: #2B211B;
+}
+
+.editorial-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.attraction-row-card {
+    background-color: #FFFFFF;
+    border: 1px solid #DFD2B8;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    box-shadow: 0 4px 14px rgba(59, 31, 14, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.attraction-row-card:hover {
+    box-shadow: 0 8px 20px rgba(59, 31, 14, 0.14);
+}
+
+.attraction-row-card img {
+    width: 195px;
+    min-height: 165px;
+    object-fit: cover;
+    background-color: #E7DCC4;
+    flex-shrink: 0;
+    font-size: 12px;
+    color: #5A493D;
+}
+
+.attraction-row-card .card-body {
+    padding: 18px 20px;
+}
+
+/* 8. Reusable Cards (CSS Grid - Shared Across Pages) */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.card {
+    background-color: #FFFFFF;
+    border: 1px solid #DFD2B8;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 14px rgba(59, 31, 14, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    box-shadow: 0 8px 20px rgba(59, 31, 14, 0.14);
+}
+
+.card-image {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    background-color: #E7DCC4;
+    border-bottom: 2px solid #F4B942;
+    font-size: 13px;
+    color: #5A493D;
+}
+
+.card-image-top {
+    object-position: center 22%;
+}
+
+.card-image-lower {
+    object-position: center 68%;
+}
+
+.card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.card-tag {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    color: #3B1F0E;
+    background-color: #F4B942;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.card-body h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.card-body p {
+    font-size: 15px;
+    color: #46372E;
+    margin-bottom: 14px;
+    flex: 1;
+}
+
+.card-body ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 15px;
+    color: #46372E;
+}
+
+.card-body li {
+    margin-bottom: 8px;
+}
+
+.card-body li:last-child {
+    margin-bottom: 0;
+}
+
+.card-link {
+    font-weight: 700;
+    font-size: 14px;
+    color: #3B1F0E;
+    align-self: flex-start;
+    border-bottom: 2px solid #F4B942;
+    padding-bottom: 2px;
+}
+
+.card-link:hover {
+    color: #7A4B16;
+    border-bottom-color: #3B1F0E;
+}
+
+/* 9. Homepage Split Feature Cards (Culture & Food) */
+.feature-split {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+}
+
+.feature-card {
+    background-color: #FFFFFF;
+    border: 1px solid #DFD2B8;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 5px 16px rgba(59, 31, 14, 0.09);
+}
+
+.feature-card-header {
+    background-color: #3B1F0E;
+    border-bottom: 3px solid #F4B942;
+    padding: 16px 24px;
+}
+
+.feature-card-header h3 {
+    color: #FFFFFF;
+    font-size: 22px;
+    margin-bottom: 0;
+}
+
+.feature-card-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background-color: #E7DCC4;
+    font-size: 13px;
+    color: #5A493D;
+}
+
+.feature-card-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.feature-card-body p {
+    font-size: 15px;
+    color: #46372E;
+    margin-bottom: 16px;
+}
+
+.check-list {
+    list-style: none;
+    margin: 0 0 22px 0;
+    padding: 0;
+    flex: 1;
+}
+
+.check-list li {
+    position: relative;
+    padding-left: 26px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    color: #2B211B;
+}
+
+.check-list li::before {
+    content: "\2713";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #C48A18;
+    font-weight: 700;
+}
+
+/* 10. Horizontal Gallery (Shared Across Pages) */
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.gallery-item {
+    margin: 0;
+    background-color: #FFFFFF;
+    border: 1px solid #DFD2B8;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(59, 31, 14, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gallery-item:hover {
+    box-shadow: 0 8px 18px rgba(59, 31, 14, 0.14);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+    background-color: #E7DCC4;
+    font-size: 12px;
+    color: #5A493D;
+}
+
+.gallery-item-large img {
+    height: 290px;
+}
+
+.gallery-item-tall {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.gallery-item-tall .photo-frame {
+    position: relative;
+    flex: 1;
+    min-height: 420px;
+}
+
+.gallery-item-tall img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+}
+
+.mens-clothing-block {
+    margin-top: 28px;
+    align-items: start;
+}
+
+.gallery-item-portrait img {
+    width: 100%;
+    height: 195px;
+    object-fit: cover;
+    object-position: center 28%;
+}
+
+.gallery-item figcaption {
+    padding: 12px 14px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14px;
+    color: #3B1F0E;
+    text-align: center;
+    background-color: #FFFFFF;
+}
+
+/* 11. Explore Cards (Shared Across All Pages) */
+.explore-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.explore-card {
+    background-color: #FFFFFF;
+    border: 1px solid #DFD2B8;
+    border-left: 4px solid #F4B942;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 3px 12px rgba(59, 31, 14, 0.06);
+}
+
+.explore-card h2,
+.explore-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.explore-card p {
+    font-size: 15px;
+    color: #46372E;
+    margin-bottom: 12px;
+}
+
+.explore-card p:last-child {
+    margin-bottom: 0;
+}
+
+/* 12. Closing Banner and Welcome Banner */
+.closing-banner {
+    background-color: #3B1F0E;
+    background-image: linear-gradient(rgba(35, 17, 7, 0.80),
+            rgba(59, 31, 14, 0.84)),
+        url("../images/attractions/jugol-gates.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 58px 20px;
+    border-top: 3px solid #F4B942;
+}
+
+.closing-banner h2 {
+    font-style: italic;
+    font-size: 32px;
+    color: #FFFFFF;
+    margin-bottom: 14px;
+}
+
+.closing-banner p {
+    color: #FAF3E0;
+    max-width: 680px;
+    margin: 0 auto 26px;
+    font-size: 16px;
+}
+
+.welcome-banner {
+    background-color: #3B1F0E;
+    color: #FFFFFF;
+    border-radius: 10px;
+    padding: 42px 30px;
+    text-align: center;
+    border-top: 4px solid #F4B942;
+    box-shadow: 0 5px 16px rgba(59, 31, 14, 0.12);
+}
+
+.welcome-banner h2 {
+    font-style: italic;
+    color: #FFFFFF;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.welcome-banner p {
+    color: #FAF3E0;
+    max-width: 680px;
+    margin: 0 auto 24px;
+    font-size: 16px;
+}
+
+.welcome-banner .hero-actions {
+    justify-content: center;
+}
+
+/* 13. Shared Footer */
+.site-footer {
+    background-color: #3B1F0E;
+    color: #FAF3E0;
+    border-top: 4px solid #F4B942;
+    padding-top: 48px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    padding-bottom: 34px;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.footer-brand .logo-mark {
+    width: 38px;
+    height: 38px;
+}
+
+.footer-brand .logo-title {
+    font-size: 20px;
+    color: #FFFFFF;
+}
+
+.footer-col h3 {
+    font-size: 18px;
+    color: #FFFFFF;
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #F4B942;
+    display: inline-block;
+}
+
+.footer-col p {
+    font-size: 14px;
+    color: #F0E3C7;
+    margin-bottom: 10px;
+}
+
+.footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    color: #F0E3C7;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: #F4B942;
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    border-top: 1px solid #F4B942;
+    padding: 18px 0;
+    text-align: center;
+    font-size: 13px;
+    color: #EADBBC;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+/* 14. Travel Information Table (travel.html) */
+.info-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.info-table {
+    width: 100%;
+    min-width: 380px;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.info-table thead {
+    background-color: #3B1F0E;
+    color: #FFFFFF;
+}
+
+.info-table th,
+.info-table td {
+    text-align: left;
+    vertical-align: top;
+    padding: 12px 14px;
+    border-bottom: 1px solid #DFD2B8;
+}
+
+.info-table th {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    border-bottom: 2px solid #F4B942;
+}
+
+.info-table tbody tr:nth-child(even) {
+    background-color: #FAF3E0;
+}
+
+.info-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* 15. Contact Form (contact.html) */
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    max-width: 640px;
+    padding: 10px 12px;
+    margin-top: 6px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    color: #2B211B;
+    background-color: #FFFFFF;
+    border: 1px solid #A99579;
+    border-radius: 8px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+input[type="text"]:focus-visible,
+input[type="email"]:focus-visible,
+textarea:focus-visible {
+    border-color: #3B1F0E;
+}
+
+/* 16. Discover Harar Local Video Section (index.html) */
+.discover-video-card {
+    max-width: 920px;
+    margin: 0 auto;
+    background-color: #FFFFFF;
+    border: 2px solid #3B1F0E;
+    border-top: 4px solid #F4B942;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 6px 18px rgba(59, 31, 14, 0.12);
+    overflow: hidden;
+}
+
+.discover-video-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #3B1F0E;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.discover-video-frame video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-fallback-note {
+    font-size: 14px;
+    color: #5A493D;
+    text-align: center;
+    padding: 16px;
+    margin: 0;
+}
+
+/* 17. Photo Hover Enlargement (Photo Only) */
+.photo-frame {
+    overflow: hidden;
+    background-color: #E7DCC4;
+}
+
+.photo-frame-card {
+    border-bottom: 2px solid #F4B942;
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    transition: transform 0.35s ease;
+}
+
+.photo-frame .card-image {
+    border-bottom: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .photo-frame img:hover {
+        transform: scale(1.06);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .photo-frame img {
+        transition: none;
+    }
+
+    .photo-frame img:hover {
+        transform: none;
+    }
+}
+
+/* 18. Local Tour Operators & Travel Agencies (travel.html) */
+.agency-card {
+    border-top: 4px solid #3B1F0E;
+}
+
+.agency-card .agency-details {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 18px 0;
+    flex: 1;
+}
+
+.agency-card .agency-details li {
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #46372E;
+}
+
+.agency-details a {
+    font-weight: 600;
+    color: #3B1F0E;
+    border-bottom: 1px solid #F4B942;
+}
+
+.agency-details a:hover {
+    color: #7A4B16;
+    border-bottom-color: #3B1F0E;
+}
+
+.agency-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 14px;
+    border-top: 1px solid #DFD2B8;
+    margin-top: auto;
+}
+
+.btn-small {
+    padding: 9px 18px;
+    font-size: 14px;
+}
+
+/* 19. Explore Harar Interactive Map (travel.html) */
+.locations-layout {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.locations-panel {
+    background-color: #FFFFFF;
+    border: 1px solid #DFD2B8;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(59, 31, 14, 0.08);
+}
+
+.locations-panel-header {
+    background-color: #3B1F0E;
+    border-bottom: 3px solid #F4B942;
+    padding: 15px 20px;
+}
+
+.locations-panel-header h3 {
+    color: #FFFFFF;
+    font-size: 19px;
+    margin: 0;
+}
+
+.location-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.location-list li {
+    border-bottom: 1px solid #DFD2B8;
+}
+
+.location-link {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 20px;
+    color: #3B1F0E;
+    border-left: 4px solid transparent;
+    transition: background-color 0.25s ease, border-left-color 0.25s ease, color 0.25s ease;
+}
+
+.location-link:hover {
+    background-color: #FAF3E0;
+    border-left-color: #F4B942;
+    color: #3B1F0E;
+}
+
+.location-link:focus-visible {
+    background-color: #FAF3E0;
+    border-left-color: #F4B942;
+    outline-offset: -3px;
+}
+
+.location-name {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.location-meta {
+    font-size: 13px;
+    color: #5A493D;
+}
+
+.locations-note {
+    padding: 14px 20px 18px;
+    background-color: #FAF3E0;
+    border-top: 1px solid #DFD2B8;
+}
+
+.locations-note p {
+    font-size: 13px;
+    color: #5A493D;
+    margin-bottom: 10px;
+}
+
+.map-frame {
+    background-color: #E7DCC4;
+    border: 2px solid #3B1F0E;
+    border-top: 4px solid #F4B942;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(59, 31, 14, 0.10);
+}
+
+.map-frame iframe {
+    display: block;
+    width: 100%;
+    height: 440px;
+    border: 0;
+}
+
+/* 20. Responsive Design (Media Queries) */
+
+/* Tablet & Mobile Hamburger Navigation */
+@media (max-width: 900px) {
+    .site-header {
+        padding: 12px 0;
+    }
+
+    .header-inner {
+        position: relative;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 12px;
+    }
+
+    .nav-toggle-label {
+        display: flex;
+    }
+
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: calc(100% + 12px);
+        left: -20px;
+        right: -20px;
+        z-index: 105;
+        background-color: #3B1F0E;
+        border-top: 1px solid rgba(244, 185, 66, 0.35);
+        border-bottom: 3px solid #F4B942;
+        box-shadow: 0 10px 24px rgba(43, 33, 27, 0.28);
+        padding: 14px 20px 18px;
+    }
+
+    .nav-toggle:checked~.main-nav {
+        display: block;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .main-nav a {
+        padding: 12px 16px;
+        font-size: 16px;
+        text-align: center;
+        border-radius: 8px;
+        min-height: 44px;
+    }
+
+    .main-nav a.active {
+        border-radius: 8px;
+    }
+}
+
+/* Tablet Screens */
+@media (max-width: 960px) {
+    .editorial-split {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .gallery-item-tall .photo-frame {
+        position: static;
+        min-height: 0;
+    }
+
+    .gallery-item-tall img {
+        position: static;
+        height: 300px;
+    }
+
+    .hero {
+        padding: 80px 0;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero-subpage {
+        padding: 58px 0;
+    }
+
+    .hero-subpage h1 {
+        font-size: 34px;
+    }
+
+    .card-grid,
+    .featured-grid,
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .feature-split,
+    .locations-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .map-frame iframe {
+        height: 380px;
+    }
+}
+
+/* Mobile Screens */
+@media (max-width: 600px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .site-header {
+        padding: 10px 0;
+    }
+
+    .main-nav {
+        top: calc(100% + 10px);
+        left: -16px;
+        right: -16px;
+        padding: 12px 16px 16px;
+    }
+
+    .logo-mark {
+        width: 38px;
+        height: 38px;
+    }
+
+    .logo-title {
+        font-size: 19px;
+    }
+
+    .logo-tagline {
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 54px 0;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .hero-subpage {
+        padding: 44px 0;
+    }
+
+    .hero-subpage h1 {
+        font-size: 26px;
+    }
+
+    .gallery-item-large img {
+        height: 220px;
+    }
+
+    .gallery-item-portrait img {
+        height: 185px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-actions .btn {
+        text-align: center;
+    }
+
+    .section {
+        padding: 40px 0;
+    }
+
+    .section-header {
+        margin-bottom: 28px;
+    }
+
+    .section-header h1,
+    .section-header h2,
+    .editorial-intro h2,
+    .closing-banner h2 {
+        font-size: 24px;
+    }
+
+    .attraction-row-card {
+        flex-direction: column;
+    }
+
+    .attraction-row-card img {
+        width: 100%;
+        height: 200px;
+    }
+
+    .card-grid,
+    .featured-grid,
+    .explore-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .discover-video-card {
+        padding: 8px;
+    }
+
+    .agency-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .agency-actions .btn {
+        text-align: center;
+    }
+
+    .agency-actions .card-link {
+        align-self: center;
+    }
+
+    .welcome-banner,
+    .closing-banner {
+        padding: 32px 18px;
+    }
+
+    .explore-card {
+        padding: 18px 16px;
+    }
+
+    .info-table th,
+    .info-table td {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .map-frame iframe {
+        height: 300px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+        max-width: 100%;
+    }
+}
+
+/* Very Small Phones (320px - 380px) */
+@media (max-width: 380px) {
+    .container {
+        padding: 0 12px;
+    }
+
+    .main-nav {
+        left: -12px;
+        right: -12px;
+    }
+
+    .logo-title {
+        font-size: 17px;
+    }
+
+    .logo-tagline {
+        font-size: 10px;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+    }
+
+    .hero-subpage h1 {
+        font-size: 23px;
+    }
+
+    .btn {
+        padding: 11px 18px;
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-toggle-label span {
+        transition: none;
+    }
+}
